@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WINTER 2027 — Frostbound Doom</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;600;800&display=swap');
+:root{--bg:#061322;--panel:#10283d;--ink:#effaff;--muted:#a9c5d8;--ice:#77e6ff;--line:#b8efff35}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,Arial,sans-serif;transition:.5s}
+body.neon{--bg:#10091d;--panel:#251333;--ink:#fff0ff;--muted:#d0add8;--ice:#ff69cf;--line:#ff9de755}
+body.candy{--bg:#fff0f5;--panel:#fff;--ink:#48223d;--muted:#93677f;--ice:#ed528d;--line:#d84d873d}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 5%;background:#061322d9;backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+body.neon header{background:#10091ddd}body.candy header{background:#fff0f5e8}
+.logo{font:800 16px Unbounded;letter-spacing:1px}.logo b{color:var(--ice)}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+button,.button{border:1px solid var(--line);border-radius:12px;padding:11px 15px;background:var(--panel);color:var(--ink);font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button:hover,.button:hover{border-color:var(--ice);transform:translateY(-2px)}
+.primary{background:var(--ice);color:#061322;border-color:transparent}
+main{max-width:1180px;margin:auto;padding:45px 22px 80px}
+.hero{text-align:center;padding:35px 0 25px}.eyebrow{font-size:11px;letter-spacing:5px;color:var(--ice);font-weight:800}
+h1{font:800 clamp(38px,8vw,82px)/1.12 Unbounded;margin:22px 0;text-shadow:0 0 38px color-mix(in srgb,var(--ice),transparent 40%)}
+h1 span{color:var(--ice)}.sub{color:var(--muted)}
+.clock{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:40px 0 22px}
+.unitbox{width:clamp(72px,14vw,145px);height:125px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,var(--panel),transparent);display:grid;place-content:center;gap:8px;box-shadow:0 15px 40px #0003}
+.num{font:800 clamp(26px,5vw,48px) Unbounded;color:var(--ice);font-variant-numeric:tabular-nums}.caption{font-size:10px;letter-spacing:3px;color:var(--muted)}
+.colon{font:800 25px Unbounded;color:var(--ice)}
+.note{max-width:650px;margin:20px auto;padding:15px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--muted)}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px}
+.section-title{text-align:center;font:800 clamp(21px,4vw,30px) Unbounded;margin:65px 0 22px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}.emoji{font-size:30px}.card h3{font:600 15px Unbounded}.card p{color:var(--muted);font-size:13px;line-height:1.7}
+#game{scroll-margin-top:85px}.game-shell{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#02070d;box-shadow:0 20px 70px #0007}
+.gamebar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 17px;background:#0b1c2b;color:#effaff}
+.gamebar strong{font:700 13px Unbounded;color:#8cecff}.gamebar small{color:#b4d4e5}
+.gameframe{display:block;width:100%;height:min(76vh,760px);min-height:520px;border:0;background:#05090e}
+.game-help{padding:14px 18px;background:#0b1c2b;color:#b4d4e5;font-size:12px;line-height:1.7}
+.game-help a{color:#8cecff}.warning{color:#ffd99a}
+footer{text-align:center;color:var(--muted);padding:30px 15px;border-top:1px solid var(--line);font-size:12px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4}
+@media(max-width:720px){header{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}.gameframe{height:70vh;min-height:480px}.unitbox{height:100px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<header>
+  <div class="logo">❄ WINTER<b>2027</b></div>
+  <nav>
+    <button onclick="cycleTheme()" id="themeBtn">✦ Сменить вселенную</button>
+    <button class="primary" onclick="document.getElementById('game').scrollIntoView()">🎮 Играть</button>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">✦ FROSTBOUND EDITION ✦</div>
+    <h1>ЗИМА.<br><span>МАГИЯ.</span><br>2027.</h1>
+    <p class="sub">Счёт до полуночи. Ледяной мир. Настоящий FPS-движок.</p>
+    <div class="clock">
+      <div class="unitbox"><div class="num" id="days">000</div><div class="caption">ДНЕЙ</div></div><div class="colon">:</div>
+      <div class="unitbox"><div class="num" id="hours">00</div><div class="caption">ЧАСОВ</div></div><div class="colon">:</div>
+      <div class="unitbox"><div class="num" id="minutes">00</div><div class="caption">МИНУТ</div></div><div class="colon">:</div>
+      <div class="unitbox"><div class="num" id="seconds">00</div><div class="caption">СЕКУНД</div></div>
+    </div>
+    <div class="note" id="countdownNote">❄ Каждая секунда приближает Новый год.</div>
+    <div class="actions">
+      <button class="primary" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">⚔ ВОЙТИ В DOOM</button>
+      <button onclick="cycleTheme()">✧ Изменить стиль</button>
+    </div>
+  </section>
+
+  <h2 class="section-title">ЗИМНЯЯ ВСЕЛЕННАЯ</h2>
+  <div class="cards">
+    <article class="card"><div class="emoji">⏳</div><h3>ЛЕДЯНОЙ ОТСЧЁТ</h3><p>Живой таймер до 1 января 2027 года. Цифры меняются в реальном времени.</p></article>
+    <article class="card"><div class="emoji">🌨️</div><h3>ТРИ ТЕМЫ</h3><p>Ледяная, неоновая и праздничная конфетная вселенные. Переключение меняет весь облик сайта.</p></article>
+    <article class="card"><div class="emoji">🎮</div><h3>НАСТОЯЩИЙ DOOM ENGINE</h3><p>Встроен внешний браузерный движок с реальными картами, физикой, оружием, монстрами и звуком — не самодельная имитация.</p></article>
+  </div>
+
+  <section id="game">
+    <h2 class="section-title">❄ FROSTBOUND DOOM</h2>
+    <div class="game-shell">
+      <div class="gamebar">
+        <strong>WINTER OPS // DOOM ENGINE</strong>
+        <small>Загрузка игрового движка из открытого проекта Spipu-Doom</small>
+        <a class="button primary" href="https://doom.spipu.net/" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+      </div>
+      <iframe class="gameframe" src="https://doom.spipu.net/" title="Spipu Doom — браузерный Doom engine" allow="fullscreen; gamepad; autoplay; clipboard-read; clipboard-write"></iframe>
+      <div class="game-help">
+        <b>Управление движка:</b> WASD — ходьба/стрейф · мышь (клик по игровому окну) — обзор · ЛКМ или Q — огонь · Shift — бег · Space — прыжок · E — взаимодействие · Tab — карта · Esc — пауза.<br>
+        <span class="warning">Первый запуск:</span> в меню движка добавь WAD-файл Freedoom Phase 1 или Phase 2, выбери его → New Game → уровень сложности. Игра не поставляет коммерческий DOOM.WAD.
+        <br><a href="https://github.com/freedoom/freedoom" target="_blank" rel="noopener">Скачать бесплатные WAD Freedoom</a> · <a href="https://github.com/spipu/doom-js" target="_blank" rel="noopener">Исходный код движка</a>
+      </div>
+    </div>
+    <p class="note"><b>Про зимних противников:</b> сейчас движок запускает выбранный WAD с его штатными врагами. Снеговики, олени и ледяные боссы требуют отдельного зимнего WAD-мода: замены спрайтов, звуков и, при необходимости, параметров монстров. Я не стал выдавать обычных врагов за зимних или подменять настоящий движок фальшивой демкой.</p>
+  </section>
+</main>
+<footer>FROSTBOUND 2027 · Неофициальная фанатская страница · DOOM — торговая марка id Software</footer>
+<script>
+const deadline=new Date('2027-01-01T00:00:00');
+function tick(){
+ const ms=Math.max(0,deadline-Date.now()),d=Math.floor(ms/86400000),h=Math.floor(ms/3600000)%24,m=Math.floor(ms/60000)%60,s=Math.floor(ms/1000)%60;
+ document.getElementById('days').textContent=String(d).padStart(3,'0');
+ document.getElementById('hours').textContent=String(h).padStart(2,'0');
+ document.getElementById('minutes').textContent=String(m).padStart(2,'0');
+ document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+ document.getElementById('countdownNote').textContent=ms===0?'🎉 С Новым 2027 годом!':'❄ До Нового года осталось '+d+' дней. Пусть зима будет волшебной.';
+}
+tick();setInterval(tick,250);
+let theme=0;
+function cycleTheme(){
+ theme=(theme+1)%3;document.body.classList.toggle('neon',theme===1);document.body.classList.toggle('candy',theme===2);
+ document.getElementById('themeBtn').textContent=['✦ Ледяная тема','✦ Неоновая тема','✦ Candy-тема'][theme];
+}
+const snow=document.getElementById('snow'),c=snow.getContext('2d');let flakes=[];
+function resize(){snow.width=innerWidth;snow.height=innerHeight;flakes=Array.from({length:100},()=>({x:Math.random()*snow.width,y:Math.random()*snow.height,r:Math.random()*2.5+.5,v:Math.random()*1.3+.3,dx:Math.random()-.5}));}
+function animate(){c.clearRect(0,0,snow.width,snow.height);c.fillStyle=theme===2?'#ee8db5':'#e5f8ff';for(const f of flakes){c.beginPath();c.arc(f.x,f.y,f.r,0,Math.PI*2);c.fill();f.y+=f.v;f.x+=f.dx;if(f.y>snow.height){f.y=-5;f.x=Math.random()*snow.width;}if(f.x<0)f.x=snow.width;if(f.x>snow.width)f.x=0;}requestAnimationFrame(animate);}
+addEventListener('resize',resize);resize();animate();
+</script>
+</body>
+</html>
