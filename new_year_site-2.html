@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Новогоднее настроение ✨</title>
+<style>
+:root{--bg:#071b2b;--panel:rgba(7,29,44,.78);--text:#f4fbff;--muted:#b9d5e5;--accent:#70e1d1;--accent2:#ffca70;--line:rgba(255,255,255,.18);--glow:0 18px 60px #00111b88}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% 0%,#1d5670 0%,transparent 55%),linear-gradient(160deg,#061522,#0b3040 60%,#102b39);overflow-x:hidden;transition:.5s}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(2px 2px at 10% 20%,white 99%,transparent),radial-gradient(2px 2px at 80% 30%,white 99%,transparent),radial-gradient(1.5px 1.5px at 55% 75%,white 99%,transparent),radial-gradient(2px 2px at 30% 85%,white 99%,transparent);background-size:230px 190px;animation:snow 16s linear infinite}
+@keyframes snow{to{background-position:0 190px}}
+.wrap{width:min(1040px,92vw);margin:auto;padding:28px 0 56px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.08em;font-size:.9rem;color:var(--accent)}
+button{border:1px solid var(--line);border-radius:999px;padding:12px 18px;color:var(--text);background:#ffffff12;font-weight:750;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);background:#ffffff25}button:focus-visible{outline:3px solid var(--accent)}
+.hero{text-align:center;padding:64px 0 34px}.eyebrow{color:var(--accent2);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.75rem}
+h1{font-size:clamp(2.5rem,8vw,5.7rem);line-height:.98;margin:14px 0 14px;letter-spacing:-.06em;text-shadow:0 6px 35px #8ee8ff35}
+.subtitle{color:var(--muted);font-size:clamp(1rem,2.4vw,1.2rem);margin:0 auto;max-width:560px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--glow);backdrop-filter:blur(16px)}
+.countdown{padding:28px;max-width:780px;margin:0 auto;text-align:center}.countdown h2,.game-head h2{margin:0 0 8px;font-size:1.15rem}.hint{color:var(--muted);font-size:.9rem;margin:0 0 22px}
+.clock{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.unit{padding:18px 8px;border-radius:18px;background:#ffffff0d;border:1px solid var(--line)}.num{font-variant-numeric:tabular-nums;font-size:clamp(2rem,6vw,3.7rem);font-weight:900;line-height:1.1;color:var(--accent)}.unit small{display:block;color:var(--muted);margin-top:7px;letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:22px 0 0}.primary{background:var(--accent);color:#08202a;border-color:transparent}.secondary{background:var(--accent2);color:#2c1c06;border-color:transparent}
+.game{max-width:980px;margin:26px auto 0;padding:28px;display:none}.game.open{display:block;animation:pop .35s ease}@keyframes pop{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.game-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.score{color:var(--accent2);font-weight:900;font-variant-numeric:tabular-nums}
+canvas{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);background:#132f43;image-rendering:pixelated;touch-action:manipulation}
+.game-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;color:var(--muted);font-size:.84rem}.game-controls button{padding:9px 16px}
+.footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:32px}
+@media(max-width:520px){.hero{padding:48px 0 28px}.countdown{padding:18px}.clock{gap:7px}.unit{padding:14px 4px}.num{font-size:2rem}.unit small{font-size:.58rem}.game{padding:15px}.top{align-items:flex-start}}
+/* Theme 2: playful retro arcade */
+body.arcade{--bg:#190b2b;--panel:rgba(38,12,57,.88);--text:#fff8df;--muted:#e4bde9;--accent:#ff4fc8;--accent2:#ffe45c;--line:#ff9de477;--glow:0 0 35px #ff39c455;background:repeating-linear-gradient(0deg,#1b0c2e 0 3px,#210e38 3px 6px)}
+body.arcade:before{opacity:.16;background-image:linear-gradient(90deg,#ff4fc8 1px,transparent 1px),linear-gradient(#ff4fc8 1px,transparent 1px);background-size:36px 36px;transform:perspective(220px) rotateX(42deg) scale(1.8);transform-origin:bottom}
+body.arcade .panel{border-radius:8px;backdrop-filter:none;box-shadow:6px 6px 0 #07020d}
+body.arcade h1{font-family:monospace;text-transform:uppercase;letter-spacing:-.08em;text-shadow:4px 4px #a50087}
+body.arcade button{border-radius:5px;text-transform:uppercase;font-family:monospace}
+body.arcade .unit{border-radius:5px;background:#ff4fc81c}
+body.arcade .num{font-family:monospace;text-shadow:0 0 16px #ff4fc8}
+body.arcade canvas{border-radius:4px;image-rendering:pixelated}
+body.arcade .primary{background:var(--accent);color:#210b2c}
+body.arcade .secondary{background:var(--accent2);color:#24152b}
+/* Theme 3: warm paper postcard */
+body.postcard{--bg:#f4e8d0;--panel:#fff9eb;--text:#503b2b;--muted:#8b715b;--accent:#2f8062;--accent2:#bd573f;--line:#9a795044;--glow:0 18px 50px #60401b22;background:linear-gradient(135deg,#f3e7d2,#e8d6b7)}
+body.postcard:before{opacity:.12;background-image:radial-gradient(#8b715b .7px,transparent .8px);background-size:7px 7px}
+body.postcard .panel{backdrop-filter:none}
+body.postcard h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.04em}
+body.postcard .unit{background:#2f80620b;border-radius:12px}
+body.postcard .num{font-family:Georgia,serif}
+body.postcard button{border-radius:12px}
+body.postcard .primary{color:white}
+body.postcard .secondary{color:white}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">✦ WINTER / 2027</div>
+    <button id="themeBtn" type="button">Сменить стиль ✨</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">Праздник уже близко</div>
+      <h1>С Новым годом!</h1>
+      <p class="subtitle">Пусть впереди будет больше ярких моментов, тёплых встреч и маленьких чудес.</p>
+    </section>
+    <section class="panel countdown" aria-live="polite">
+      <h2>До Нового года осталось</h2>
+      <p class="hint" id="targetLabel">Считаем секунды до 1 января 2027 года</p>
+      <div class="clock">
+        <div class="unit"><div class="num" id="days">000</div><small>Дней</small></div>
+        <div class="unit"><div class="num" id="hours">00</div><small>Часов</small></div>
+        <div class="unit"><div class="num" id="minutes">00</div><small>Минут</small></div>
+        <div class="unit"><div class="num" id="seconds">00</div><small>Секунд</small></div>
+      </div>
+      <div class="actions">
+        <button class="primary" id="gameToggle" type="button">🎮 Играть в зимний раннер</button>
+        <button class="secondary" id="wishBtn" type="button">🎁 Получить пожелание</button>
+      </div>
+      <p id="wish" class="hint" aria-live="polite" style="margin:18px 0 0;min-height:1.3em"></p>
+    </section>
+    <section class="panel game" id="gamePanel">
+      <div class="game-head"><div><h2>Санта-раннер 🎅</h2><div class="hint" style="margin:4px 0 0">Прыгай через ёлки и уворачивайся от саней!</div></div><div class="score">СЧЁТ: <span id="score">0</span> · ❄️ <span id="ammo">3</span></div></div>
+      <canvas id="gameCanvas" width="900" height="320" aria-label="Пиксельная игра: перепрыгивай через ёлки и избегай Деда Мороза на санях"></canvas>
+      <div class="game-controls"><span>Пробел / ↑ / тап — прыжок · X — бросить снежок</span><button id="throwSnow" type="button">❄ Бросить снежок</button><button id="restart" type="button">↻ Заново</button></div>
+    </section>
+  </main>
+  <footer class="footer">Сделано с ❄️ и новогодним настроением</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){
+  const now=new Date(), year=now.getFullYear()+(now>=new Date(now.getFullYear(),0,1)&&now<new Date(now.getFullYear(),0,1)?0:0);
+  let target=new Date(now.getFullYear()+1,0,1,0,0,0);
+  // Если сейчас уже наступило 1 января, следующий праздник — через год.
+  const diff=Math.max(0,target-now), sec=Math.floor(diff/1000);
+  $('days').textContent=String(Math.floor(sec/86400)).padStart(3,'0');
+  $('hours').textContent=String(Math.floor(sec%86400/3600)).padStart(2,'0');
+  $('minutes').textContent=String(Math.floor(sec%3600/60)).padStart(2,'0');
+  $('seconds').textContent=String(sec%60).padStart(2,'0');
+  $('targetLabel').textContent='До 1 января '+target.getFullYear()+' года · по местному времени';
+}
+tick();setInterval(tick,1000);
+const themes=['','arcade','postcard'];let themeIndex=0;
+$('themeBtn').addEventListener('click',()=>{themeIndex=(themeIndex+1)%themes.length;document.body.classList.remove('arcade','postcard');if(themes[themeIndex])document.body.classList.add(themes[themeIndex]);$('themeBtn').textContent=['Сменить стиль ✨','Стиль: ПИКСЕЛЬ-АРКАДА','Стиль: ВИНТАЖНАЯ ОТКРЫТКА'][themeIndex]});
+const wishes=['Пусть новый год принесёт много поводов для радости!','Желаю смелых идей и удачи в каждом начинании!','Пусть рядом будут любимые люди и уютные вечера.','Пусть мечты превращаются в планы, а планы — в успех!','Побольше волшебства, улыбок и приятных сюрпризов!'];
+$('wishBtn').addEventListener('click',()=>{$('wish').textContent=wishes[Math.floor(Math.random()*wishes.length)]});
+$('gameToggle').addEventListener('click',()=>{const p=$('gamePanel');p.classList.toggle('open');$('gameToggle').textContent=p.classList.contains('open')?'✕ Закрыть игру':'🎮 Играть в зимний раннер';if(p.classList.contains('open')){resetGame();p.scrollIntoView({behavior:'smooth',block:'center'})}});
+const canvas=$('gameCanvas'),ctx=canvas.getContext('2d'),scoreEl=$('score');
+let player,trees,santa,birds,snowballs,ammoPacks,score,speed,frame,playing,raf,lastTime,ammo;
+const ground=270;
+function resetGame(){cancelAnimationFrame(raf);player={x:92,y:ground-42,w:34,h:42,vy:0,jump:false};trees=[];santa=null;birds=[];snowballs=[];ammoPacks=[];ammo=3;score=0;speed=4;frame=0;playing=true;lastTime=0;scoreEl.textContent='0';$('ammo').textContent=ammo;draw();raf=requestAnimationFrame(loop)}
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function drawTree(x,y){rect(x+10,y,9,8,'#ffe58a');rect(x+6,y+7,17,9,'#20a96b');rect(x+2,y+14,25,10,'#128455');rect(x+9,y+23,11,7,'#805333');rect(x+9,y+9,3,3,'#ff6b6b');rect(x+18,y+16,3,3,'#ffe45c')}
+function drawSanta(x,y){ // Санта в маленьких пиксельных санях
+  rect(x+10,y+3,18,12,'#f4c39b');rect(x+8,y,21,6,'#e94343');rect(x+22,y+5,9,8,'#fff');rect(x+14,y+9,3,3,'#29233a');
+  rect(x+2,y+15,34,6,'#c92e42');rect(x+7,y+21,28,4,'#f5c84b');rect(x+3,y+25,35,3,'#fff');rect(x+5,y+28,4,3,'#f5c84b');rect(x+30,y+28,4,3,'#f5c84b');
+}
+function draw(){
+  ctx.clearRect(0,0,900,320);const night=document.body.classList.contains('arcade');const paper=document.body.classList.contains('postcard');
+  ctx.fillStyle=night?'#25113c':paper?'#f7edda':'#153b50';ctx.fillRect(0,0,900,320);
+  // snowflakes / stars
+  for(let i=0;i<58;i++){let x=(i*83+frame*.35)%900,y=(i*47)%235;rect(x,y,2,2,night?'#ff9de4':paper?'#b9a17c':'#dff8ff')}
+  rect(0,ground,900,3,paper?'#a58a67':'#d8f4fa');rect(0,ground+3,900,47,paper?'#ead9bb':night?'#391650':'#204c5c');
+  for(let i=0;i<14;i++){let x=((i*79-frame*speed*.65)%960+960)%960;rect(x,ground+14,15,2,paper?'#c3ad8b':'#6d9cac')}
+  // runner: pixel penguin
+  const p=player;rect(p.x+9,p.y,18,31,'#24364d');rect(p.x+5,p.y+9,24,21,'#f3f5ef');rect(p.x+10,p.y+9,3,3,'#fff');rect(p.x+21,p.y+9,3,3,'#fff');rect(p.x+11,p.y+14,3,3,'#182333');rect(p.x+22,p.y+14,3,3,'#182333');rect(p.x+15,p.y+18,7,3,'#ff9d38');rect(p.x+7,p.y+30,8,7,'#ffb13b');rect(p.x+21,p.y+30,8,7,'#ffb13b');rect(p.x+2,p.y+5,9,5,'#e74b4b');
+  // Маленький снежкомёт в лапке персонажа
+  rect(p.x+27,p.y+21,13,5,'#647f9a');rect(p.x+37,p.y+20,5,7,'#d7e9f4');rect(p.x+29,p.y+26,5,4,'#b7d4e8');
+  trees.forEach(t=>drawTree(t.x,ground-37));
+  if(santa)drawSanta(santa.x,santa.y);
+  birds.forEach(b=>{rect(b.x,b.y+5,18,8,'#a86be8');rect(b.x+7,b.y,10,7,'#d6a5ff');rect(b.x+15,b.y+3,7,4,'#ffca70');rect(b.x+3,b.y+12,5,5,'#a86be8');});
+  snowballs.forEach(s=>{rect(s.x,s.y,8,8,'#fff');rect(s.x+2,s.y+2,3,3,'#bdeeff')});
+  ammoPacks.forEach(a=>{rect(a.x,a.y,13,13,'#f5c84b');rect(a.x+4,a.y+3,5,7,'#fff');});
+  if(!playing){ctx.fillStyle='#fff';ctx.font='bold 30px monospace';ctx.textAlign='center';ctx.fillText('ИГРА ОКОНЧЕНА',450,132);ctx.font='17px monospace';ctx.fillText('Нажми «Заново», чтобы попробовать ещё!',450,162)}
+}
+function jump(){if(!playing){resetGame();return}if(!player.jump){player.vy=-14.2;player.jump=true}}
+function shoot(){if(!playing||ammo<=0)return;ammo--; $('ammo').textContent=ammo;snowballs.push({x:player.x+40,y:player.y+22});}
+function overlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+function hit(a,b){return a.x+5<b.x+b.w-4&&a.x+a.w-5>b.x+4&&a.y+5<b.y+b.h-3&&a.y+a.h-3>b.y+3}
+function loop(ts){if(!playing){draw();return}if(!lastTime)lastTime=ts;const dt=Math.min(2,(ts-lastTime)/16.67);lastTime=ts;frame+=dt;
+  player.y+=player.vy*dt;player.vy+=.48*dt;if(player.y>=ground-player.h){player.y=ground-player.h;player.vy=0;player.jump=false}
+  // Препятствия появляются с большими интервалами, а высота прыжка позволяет их уверенно преодолевать.
+  if(frame>65){trees.forEach(t=>t.x-=speed*dt);trees=trees.filter(t=>t.x>-45);if(Math.random()<.014*dt)trees.push({x:925,w:29,h:37})}
+  if(!santa&&frame>150&&Math.random()<.0035*dt)santa={x:930,y:110+Math.random()*65,w:42,h:34};
+  if(santa){santa.x-=speed*1.05*dt;if(santa.x<-55)santa=null}
+  // Птицы — летающие цели: снежки сбивают их и дают очки.
+  if(frame>100&&Math.random()<.006*dt)birds.push({x:930,y:95+Math.random()*95,w:24,h:19});
+  birds.forEach(b=>b.x-=speed*1.15*dt);birds=birds.filter(b=>b.x>-35);
+  snowballs.forEach(s=>s.x+=9*dt);snowballs=snowballs.filter(s=>s.x<930);
+  for(let i=snowballs.length-1;i>=0;i--){const j=birds.findIndex(b=>overlap({x:snowballs[i].x,y:snowballs[i].y,w:8,h:8},b));if(j>=0){birds.splice(j,1);snowballs.splice(i,1);score+=45;}}
+  if(frame>180&&Math.random()<.0018*dt)ammoPacks.push({x:930,y:ground-22});
+  ammoPacks.forEach(a=>a.x-=speed*dt);ammoPacks=ammoPacks.filter(a=>a.x>-25);
+  for(let i=ammoPacks.length-1;i>=0;i--){if(overlap({x:player.x,y:player.y,w:player.w,h:player.h},{x:ammoPacks[i].x,y:ammoPacks[i].y,w:14,h:14})){ammo=Math.min(5,ammo+2);$('ammo').textContent=ammo;ammoPacks.splice(i,1)}}
+  const p={x:player.x+5,y:player.y+6,w:player.w-10,h:player.h-8};
+  if(trees.some(t=>hit(p,{x:t.x+4,y:ground-37,w:21,h:34}))||(santa&&hit(p,{x:santa.x+4,y:santa.y+4,w:34,h:27}))){playing=false;draw();return}
+  score+=dt;scoreEl.textContent=Math.floor(score/3);speed=Math.min(7,4+score/1100);draw();raf=requestAnimationFrame(loop)}
+canvas.addEventListener('pointerdown',e=>{if(e.shiftKey)shoot();else jump()});
+window.addEventListener('keydown',e=>{if(!$('gamePanel').classList.contains('open'))return;if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();jump()}if(e.code==='KeyX'||e.code==='ArrowRight'){e.preventDefault();shoot()}});
+$('restart').addEventListener('click',resetGame);$('throwSnow').addEventListener('click',shoot);
+draw();
+</script>
+</body></html>
